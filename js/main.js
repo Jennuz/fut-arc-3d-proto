@@ -32,6 +32,8 @@ let muted = false;
 function showFatal(message) {
   const box = document.getElementById('fatal');
   box.querySelector('p').textContent = message;
+  // Oculta la pantalla de título para que el aviso se lea limpio.
+  document.getElementById('overlayTitle').classList.remove('show');
   box.classList.add('show');
 }
 
