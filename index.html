@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Fut Arc 3D</title>
+  <meta name="claude:search" content="Prototipo jugable de fútbol arcade en 3D, cinco contra cinco, en el navegador. Controlas a un equipo con teclado o controles táctiles: pases, pase filtrado, tiro con barra de potencia, sprint y entradas, contra una IA con portero. Cancha verde rayada con cámara de transmisión, marcador, cronómetro y minimapa.">
+  <meta name="theme-color" content="#0d1626">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="./css/styles.css">
+  <!-- Three.js desde CDN con versión fija (sin build step). -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+</head>
+<body class="in-menu">
+  <canvas id="game" aria-label="Cancha de fútbol 3D"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="scoreboard">
+      <span class="chip c0"></span><b id="name0">RAY</b>
+      <span class="score" id="score0">0</span>
+      <span class="score" id="score1">0</span>
+      <b id="name1">VOL</b><span class="chip c1"></span>
+      <span id="clock">01:30</span>
+    </div>
+    <canvas id="minimap" width="190" height="122" aria-label="Radar"></canvas>
+    <div id="stamina"><span>Stamina</span><div class="bar"><div id="staminaFill"></div></div></div>
+    <div id="power"><div id="powerFill"></div><div id="powerOver"></div></div>
+    <div id="banner"><div id="bannerTitle"></div><div id="bannerSub"></div></div>
+    <div id="centerMsg">Saque inicial</div>
+    <div id="toast"></div>
+    <pre id="debug"></pre>
+    <div id="topButtons">
+      <button id="btnCam" type="button" aria-label="Cambiar cámara">CAM</button>
+      <button id="btnPause" type="button" aria-label="Pausa">II</button>
+    </div>
+  </div>
+
+  <!-- Controles táctiles (sólo en pantallas táctiles) -->
+  <div id="touch">
+    <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div><span class="hint">Mover</span></div>
+    <div id="buttons">
+      <button id="btnSwitch" class="tbtn small" type="button">CAMBIO<br>ROBO</button>
+      <button id="btnSprint" class="tbtn small" type="button">SPRINT</button>
+      <button id="btnPass" class="tbtn" type="button">PASE</button>
+      <button id="btnShoot" class="tbtn big" type="button">TIRO</button>
+    </div>
+  </div>
+
+  <!-- Pantallas -->
+  <section id="overlayTitle" class="overlay show">
+    <div class="card">
+      <h1>Fut Arc 3D</h1>
+      <p class="sub">Prototipo 5 contra 5 · <span id="matchLen">90</span> segundos · Rayos contra Volcanes</p>
+      <div class="controls keys">
+        <div><kbd>WASD</kbd> / <kbd>Flechas</kbd> Mover</div>
+        <div><kbd>Espacio</kbd> / <kbd>J</kbd> Pase raso</div>
+        <div><kbd>U</kbd> Pase filtrado elevado</div>
+        <div><kbd>K</kbd> / <kbd>Enter</kbd> Tiro (mantén para cargar)</div>
+        <div><kbd>Shift</kbd> / <kbd>L</kbd> Sprint</div>
+        <div><kbd>Q</kbd> / <kbd>Tab</kbd> Cambiar jugador</div>
+        <div><kbd>E</kbd> Entrada / robo</div>
+        <div><kbd>C</kbd> Cámara · <kbd>P</kbd> Pausa · <kbd>R</kbd> Reiniciar</div>
+        <div><kbd>F1</kbd> Depuración · <kbd>M</kbd> Sonido</div>
+      </div>
+      <div class="controls touchs">
+        <div><b>Pulgar izquierdo</b> Mover</div>
+        <div><b>PASE</b> Toque: raso · Mantener: filtrado</div>
+        <div><b>TIRO</b> Mantén para cargar y suelta</div>
+        <div><b>SPRINT</b> Mantener</div>
+        <div><b>CAMBIO / ROBO</b> Cambia de jugador o entra al rival</div>
+      </div>
+      <p class="rotate">Se juega mejor con el teléfono en horizontal</p>
+      <p class="cta"><span class="keys-only">Pulsa Enter para jugar</span><span class="touch-only">Toca para jugar</span></p>
+    </div>
+  </section>
+
+  <section id="overlayPause" class="overlay">
+    <div class="card">
+      <h2>Pausa</h2>
+      <p class="cta"><span class="keys-only">P o Enter para seguir · R para reiniciar</span><span class="touch-only">Toca para seguir</span></p>
+    </div>
+  </section>
+
+  <section id="overlayFull" class="overlay">
+    <div class="card">
+      <h2>Final del partido</h2>
+      <p id="fullScore" class="big-score"></p>
+      <p id="fullText" class="sub"></p>
+      <p class="cta"><span class="keys-only">Enter para jugar otra vez</span><span class="touch-only">Toca para jugar otra vez</span></p>
+    </div>
+  </section>
+
+  <section id="fatal" class="overlay">
+    <div class="card"><h2>No se pudo iniciar</h2><p></p></div>
+  </section>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

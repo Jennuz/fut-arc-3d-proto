@@ -1,0 +1,638 @@
+/* styles.css — HUD minimalista estilo transmisión deportiva, responsive. */
+:root {
+  --team0: #1e6bff;
+  --team1: #ff4a2b;
+  --ink: #ffffff;
+  --panel: rgba(8, 14, 28, 0.82);
+  --accent: #ffe14a;
+  --font: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1626;
+  color: var(--ink);
+  font-family: var(--font);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------------- HUD ---------------- */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body.in-menu #hud > :not(#scoreboard) {
+  visibility: hidden;
+}
+
+#scoreboard {
+  position: absolute;
+  top: calc(12px + var(--safe-t));
+  left: calc(12px + var(--safe-l));
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  background: var(--panel);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+#scoreboard b {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+#scoreboard .chip {
+  width: 6px;
+}
+
+#scoreboard .c0 {
+  background: var(--team0);
+}
+
+#scoreboard .c1 {
+  background: var(--team1);
+}
+
+#scoreboard .score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  background: #ffffff;
+  color: #0b1020;
+  font-weight: 800;
+}
+
+#scoreboard .score + .score {
+  border-left: 1px solid #c9d2e0;
+}
+
+#clock {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  margin-left: 8px;
+  background: #1b2744;
+  font-variant-numeric: tabular-nums;
+}
+
+#clock.low {
+  color: var(--accent);
+}
+
+#minimap {
+  position: absolute;
+  right: calc(12px + var(--safe-r));
+  top: calc(12px + var(--safe-t));
+  width: 190px;
+  height: 122px;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+#stamina {
+  position: absolute;
+  left: calc(12px + var(--safe-l));
+  bottom: calc(14px + var(--safe-b));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+#stamina .bar {
+  width: 140px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+#staminaFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #35d07f, #b6f36b);
+  transition: width 0.1s linear;
+}
+
+#staminaFill.low {
+  background: #ff5a4a;
+}
+
+/* Barra de potencia sobre el jugador */
+#power {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+#power.show {
+  opacity: 1;
+}
+
+#powerFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, #ffe14a, #ff8a1e);
+}
+
+#powerOver {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: repeating-linear-gradient(45deg, #ff2d2d 0 6px, #b30000 6px 12px);
+  mix-blend-mode: normal;
+}
+
+/* Banner de gol */
+#banner {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  text-align: center;
+  padding: 14px 36px 16px;
+  background: linear-gradient(90deg, rgba(8, 14, 28, 0) 0%, var(--panel) 18%, var(--panel) 82%, rgba(8, 14, 28, 0) 100%);
+}
+
+#banner.show {
+  animation: banner-in 2.4s ease forwards;
+}
+
+#bannerTitle {
+  font-size: clamp(48px, 11vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+#bannerSub {
+  margin-top: 6px;
+  font-size: clamp(18px, 3.6vw, 26px);
+  font-weight: 600;
+}
+
+@keyframes banner-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+#centerMsg,
+#toast {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  background: var(--panel);
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+#centerMsg {
+  top: 24%;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+#toast {
+  top: calc(60px + var(--safe-t));
+}
+
+#centerMsg.show,
+#toast.show {
+  opacity: 1;
+}
+
+#debug {
+  position: absolute;
+  left: calc(12px + var(--safe-l));
+  top: calc(58px + var(--safe-t));
+  margin: 0;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 6px;
+  font: 12px/1.35 ui-monospace, Menlo, Consolas, monospace;
+  color: #b8ffcf;
+  display: none;
+}
+
+#debug.show {
+  display: block;
+}
+
+#topButtons {
+  position: absolute;
+  right: calc(12px + var(--safe-r));
+  top: calc(142px + var(--safe-t));
+  display: none;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#topButtons button {
+  width: 48px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 16px var(--font);
+}
+
+/* ---------------- Controles táctiles ---------------- */
+#touch {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+body.is-touch #touch {
+  display: block;
+}
+
+body.is-touch #topButtons {
+  display: flex;
+}
+
+body.is-touch.in-menu #touch {
+  display: none;
+}
+
+#stickZone {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 45%;
+  height: 62%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#stickZone .hint {
+  position: absolute;
+  left: calc(24px + var(--safe-l));
+  bottom: calc(60px + var(--safe-b));
+  font-size: 14px;
+  opacity: 0.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#stickBase {
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  margin: -58px 0 0 -58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  opacity: 0;
+}
+
+#stickBase.on {
+  opacity: 1;
+}
+
+#stickKnob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%);
+}
+
+#buttons {
+  position: absolute;
+  right: calc(14px + var(--safe-r));
+  bottom: calc(16px + var(--safe-b));
+  width: 220px;
+  height: 200px;
+  pointer-events: none;
+}
+
+.tbtn {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(10, 18, 36, 0.45);
+  color: #fff;
+  font: 800 16px/1 var(--font);
+  letter-spacing: 0.03em;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.tbtn.down {
+  background: rgba(255, 225, 74, 0.55);
+  border-color: var(--accent);
+}
+
+#btnShoot {
+  right: 0;
+  bottom: 0;
+  width: 92px;
+  height: 92px;
+  font-size: 20px;
+  border-color: rgba(255, 138, 30, 0.85);
+}
+
+#btnPass {
+  right: 104px;
+  bottom: 6px;
+  width: 76px;
+  height: 76px;
+  border-color: rgba(120, 200, 255, 0.85);
+}
+
+#btnSprint {
+  right: 14px;
+  bottom: 106px;
+  width: 64px;
+  height: 64px;
+  font-size: 13px;
+}
+
+#btnSwitch {
+  right: 118px;
+  bottom: 96px;
+  width: 64px;
+  height: 64px;
+  font-size: 12px;
+}
+
+/* ---------------- Pantallas ---------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at center, rgba(6, 12, 26, 0.55), rgba(6, 12, 26, 0.88));
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.card {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+}
+
+.card h1 {
+  margin: 0;
+  font-size: clamp(54px, 14vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow: 0 6px 0 var(--team0), 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: clamp(40px, 10vw, 64px);
+  font-weight: 800;
+}
+
+.sub {
+  margin: 14px 0 18px;
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+.big-score {
+  margin: 6px 0;
+  font-size: clamp(44px, 12vw, 72px);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.controls b {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  margin-right: 2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+  font: 600 14px var(--font);
+  text-align: center;
+}
+
+.cta {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.touchs,
+.touch-only {
+  display: none;
+}
+
+body.is-touch .touchs {
+  display: grid;
+}
+
+body.is-touch .keys {
+  display: none;
+}
+
+body.is-touch .touch-only {
+  display: inline;
+}
+
+body.is-touch .keys-only {
+  display: none;
+}
+
+#fatal {
+  cursor: default;
+}
+
+.rotate {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 17px;
+  opacity: 0.8;
+}
+
+@media (orientation: portrait) {
+  body.is-touch .rotate {
+    display: block;
+  }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 700px) {
+  #scoreboard {
+    height: 30px;
+    font-size: 18px;
+  }
+  #minimap {
+    width: 128px;
+    height: 82px;
+  }
+  #topButtons {
+    top: calc(100px + var(--safe-t));
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 16px;
+  }
+  #stamina .bar {
+    width: 90px;
+  }
+}
+
+@media (max-height: 460px) {
+  #minimap {
+    width: 120px;
+    height: 77px;
+  }
+  #topButtons {
+    top: calc(96px + var(--safe-t));
+  }
+  .card h1 {
+    font-size: 48px;
+  }
+  .controls {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  .sub {
+    margin: 6px 0 10px;
+  }
+  .cta {
+    margin-top: 10px;
+  }
+}
+
+/* En móvil la stamina va arriba para no chocar con el joystick ni los botones */
+body.is-touch #stamina {
+  top: calc(56px + var(--safe-t));
+  bottom: auto;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+body.is-touch #stamina .bar {
+  width: 80px;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #minimap {
+    top: calc(56px + var(--safe-t));
+  }
+  #topButtons {
+    top: calc(146px + var(--safe-t));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    animation: none;
+  }
+}
